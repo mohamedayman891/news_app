@@ -5,19 +5,33 @@ abstract final class AppTheme {
   static ThemeData lightTheme = ThemeData(
     scaffoldBackgroundColor: AppColors.white,
     brightness: Brightness.light,
-    primaryColor: AppColors.white,
+    primaryColor: Colors.white,
     colorScheme: ColorScheme.light(
       primary: AppColors.white,
       secondary: AppColors.black,
       brightness: Brightness.light,
     ),
     iconTheme: IconThemeData(size: 24, color: AppColors.white),
+    progressIndicatorTheme: ProgressIndicatorThemeData(color: AppColors.black),
     dividerTheme: DividerThemeData(color: AppColors.white, thickness: 1),
+    tabBarTheme: TabBarThemeData(
+      indicatorColor: AppColors.black,
+      dividerColor: Colors.transparent,
+      labelStyle: TextStyle(
+        fontSize: 16,
+        fontWeight: FontWeight.w700,
+        color: AppColors.black,
+      ),
+      unselectedLabelStyle: TextStyle(
+        fontSize: 14,
+        fontWeight: FontWeight.w500,
+        color: AppColors.black,
+      ),
+    ),
     appBarTheme: AppBarTheme(
       backgroundColor: Colors.transparent,
       elevation: 0,
       centerTitle: true,
-      iconTheme: IconThemeData(color: AppColors.black),
       titleTextStyle: TextStyle(
         fontSize: 20,
         fontWeight: FontWeight.w500,
@@ -66,15 +80,29 @@ abstract final class AppTheme {
         color: AppColors.grey,
       ),
     ),
-    progressIndicatorTheme: ProgressIndicatorThemeData(color: AppColors.black),
   );
 
   static ThemeData darkTheme = ThemeData(
     scaffoldBackgroundColor: AppColors.black,
     brightness: Brightness.dark,
     primaryColor: Colors.black,
+    progressIndicatorTheme: ProgressIndicatorThemeData(color: AppColors.white),
     iconTheme: IconThemeData(size: 24, color: AppColors.white),
     dividerTheme: DividerThemeData(color: AppColors.white, thickness: 1),
+    tabBarTheme: TabBarThemeData(
+      indicatorColor: AppColors.white,
+      dividerColor: Colors.transparent,
+      labelStyle: TextStyle(
+        fontSize: 16,
+        fontWeight: FontWeight.w700,
+        color: AppColors.white,
+      ),
+      unselectedLabelStyle: TextStyle(
+        fontSize: 14,
+        fontWeight: FontWeight.w500,
+        color: AppColors.white,
+      ),
+    ),
     colorScheme: ColorScheme.light(
       primary: AppColors.black,
       secondary: AppColors.white,
@@ -133,6 +161,5 @@ abstract final class AppTheme {
         color: AppColors.grey,
       ),
     ),
-    progressIndicatorTheme: ProgressIndicatorThemeData(color: AppColors.white),
   );
 }
