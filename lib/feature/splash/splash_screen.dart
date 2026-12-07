@@ -12,29 +12,31 @@ class SplashScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       body: SafeArea(
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Expanded(
-              child: ZoomIn(
-                duration: Duration(seconds: 1),
-                child: Image.asset(
-                  context.isDark
-                      ? AppAssets.splashDark
-                      : AppAssets.splashLight,
+        child: Center(
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Expanded(
+                child: ZoomIn(
+                  duration: Duration(seconds: 1),
+                  child: Image.asset(
+                    context.isDark
+                        ? AppAssets.splashDark
+                        : AppAssets.splashLight,
+                  ),
                 ),
               ),
-            ),
-            FadeInUp(
-              onFinish: (direction) {
-                Future.delayed(Duration(seconds: 1), () {
-                 if(context.mounted)GoRouter.of(context).push(AppRouter.kHomeScreen);
-                });
-              },
-              delay: Duration(seconds: 1),
-              child: Text("Mohamed Ayman"),
-            ),
-          ],
+              FadeInUp(
+                onFinish: (direction) {
+                  Future.delayed(Duration(seconds: 1), () {
+                    if (context.mounted)GoRouter.of(context).push(AppRouter.kHomeScreen);
+                  });
+                },
+                delay: Duration(seconds: 1),
+                child: Text("Mohamed Ayman"),
+              ),
+            ],
+          ),
         ),
       ),
     );
