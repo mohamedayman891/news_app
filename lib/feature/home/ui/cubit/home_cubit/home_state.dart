@@ -8,10 +8,10 @@ class HomeLoading extends HomeState {}
 
 class HomeSuccess extends HomeState {
   final List<Category> categories;
-  HomeSuccess(this.categories);
+  HomeSuccess({required this.categories});
 }
 
 class HomeFailure extends HomeState {
   final String errorMessage;
-  HomeFailure(this.errorMessage);
+  HomeFailure({required this.errorMessage});
 }

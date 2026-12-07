@@ -1,11 +1,11 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:news_app/core/utils/app_colors.dart';
 
 abstract final class AppTheme {
   static ThemeData lightTheme = ThemeData(
+    primaryColor: AppColors.white,
     scaffoldBackgroundColor: AppColors.white,
     brightness: Brightness.light,
-    primaryColor: Colors.white,
     colorScheme: ColorScheme.light(
       primary: AppColors.white,
       secondary: AppColors.black,
@@ -16,7 +16,7 @@ abstract final class AppTheme {
     dividerTheme: DividerThemeData(color: AppColors.white, thickness: 1),
     tabBarTheme: TabBarThemeData(
       indicatorColor: AppColors.black,
-      dividerColor: Colors.transparent,
+      dividerColor: AppColors.transparent,
       labelStyle: TextStyle(
         fontSize: 16,
         fontWeight: FontWeight.w700,
@@ -29,7 +29,7 @@ abstract final class AppTheme {
       ),
     ),
     appBarTheme: AppBarTheme(
-      backgroundColor: Colors.transparent,
+      backgroundColor: AppColors.transparent,
       elevation: 0,
       centerTitle: true,
       titleTextStyle: TextStyle(
@@ -83,15 +83,20 @@ abstract final class AppTheme {
   );
 
   static ThemeData darkTheme = ThemeData(
+    primaryColor: AppColors.black,
     scaffoldBackgroundColor: AppColors.black,
     brightness: Brightness.dark,
-    primaryColor: Colors.black,
+    colorScheme: ColorScheme.light(
+      primary: AppColors.black,
+      secondary: AppColors.white,
+      brightness: Brightness.dark,
+    ),
     progressIndicatorTheme: ProgressIndicatorThemeData(color: AppColors.white),
     iconTheme: IconThemeData(size: 24, color: AppColors.white),
     dividerTheme: DividerThemeData(color: AppColors.white, thickness: 1),
     tabBarTheme: TabBarThemeData(
       indicatorColor: AppColors.white,
-      dividerColor: Colors.transparent,
+      dividerColor: AppColors.transparent,
       labelStyle: TextStyle(
         fontSize: 16,
         fontWeight: FontWeight.w700,
@@ -103,13 +108,8 @@ abstract final class AppTheme {
         color: AppColors.white,
       ),
     ),
-    colorScheme: ColorScheme.light(
-      primary: AppColors.black,
-      secondary: AppColors.white,
-      brightness: Brightness.dark,
-    ),
     appBarTheme: AppBarTheme(
-      backgroundColor: Colors.transparent,
+      backgroundColor: AppColors.transparent,
       elevation: 0,
       centerTitle: true,
       iconTheme: IconThemeData(color: AppColors.white),

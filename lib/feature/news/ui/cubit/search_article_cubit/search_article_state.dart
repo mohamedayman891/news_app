@@ -6,14 +6,14 @@ class SearchArticleInitial extends SearchArticleState {}
 
 class SearchArticleLoading extends SearchArticleState {}
 
-class SearchArticleFailure extends SearchArticleState {
-  final String errorMessage;
-
-  SearchArticleFailure(this.errorMessage);
-}
-
 class SearchArticleSuccess extends SearchArticleState {
   final List<Article> articles;
 
-  SearchArticleSuccess(this.articles);
+  SearchArticleSuccess({required this.articles});
+}
+
+class SearchArticleFailure extends SearchArticleState {
+  final String errorMessage;
+
+  SearchArticleFailure({required this.errorMessage});
 }

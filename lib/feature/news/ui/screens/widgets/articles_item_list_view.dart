@@ -1,5 +1,5 @@
 import 'package:cached_network_image/cached_network_image.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:news_app/core/utils/build_context_extensions.dart';
 import 'package:news_app/feature/news/domain/entities/article.dart';
 import 'package:news_app/feature/news/ui/screens/widgets/article_bottom_sheet.dart';
@@ -39,8 +39,12 @@ class _ArticlesItemListViewState extends State<ArticlesItemListView> {
         showModalBottomSheet(
           backgroundColor: context.theme.colorScheme.secondary,
           isScrollControlled: true,
+          isDismissible: true,
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(16),
+            borderRadius: BorderRadius.only(
+              topLeft: Radius.circular(16),
+              topRight: Radius.circular(16),
+            ),
           ),
           context: context,
           builder: (context) {
@@ -58,17 +62,21 @@ class _ArticlesItemListViewState extends State<ArticlesItemListView> {
         child: Column(
           children: [
             ClipRRect(
-              borderRadius: BorderRadius.circular(30),
+              borderRadius: BorderRadius.circular(20),
               child: CachedNetworkImage(
                 imageUrl: article.urlToImage ?? "",
                 height: context.height * .25,
+                fit: BoxFit.fill,
                 placeholder: (context, url) =>
                     Center(child: CircularProgressIndicator()),
                 errorWidget: (context, url, error) => Icon(Icons.error),
               ),
             ),
+            const SizedBox(height: 6),
             Text(
               article.title ?? "Unknown",
+              overflow: TextOverflow.ellipsis,
+              maxLines: 2,
               style: context.theme.textTheme.titleSmall?.copyWith(fontSize: 18),
             ),
             const SizedBox(height: 10),

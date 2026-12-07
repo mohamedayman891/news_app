@@ -1,13 +1,15 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:news_app/core/utils/app_colors.dart';
+import 'package:news_app/core/utils/build_context_extensions.dart';
 import 'package:news_app/feature/news/domain/entities/article.dart';
 import 'package:news_app/feature/news/domain/entities/source.dart';
 import 'package:news_app/feature/news/ui/cubit/articles_cubit/articles_cubit.dart';
 import 'package:news_app/feature/news/ui/cubit/articles_cubit/articles_state.dart';
 import 'package:news_app/feature/news/ui/screens/widgets/articles_item_list_view.dart';
 
-class ArticleList extends StatefulWidget {
-  const ArticleList({
+class ArticleListBuilder extends StatefulWidget {
+  const ArticleListBuilder({
     super.key,
     required this.source,
     required this.onSearchArticles,
@@ -17,15 +19,16 @@ class ArticleList extends StatefulWidget {
   final ValueChanged<List<Article>> onSearchArticles;
 
   @override
-  State<ArticleList> createState() => _ArticleListState();
+  State<ArticleListBuilder> createState() => _ArticleListBuilderState();
 }
 
-class _ArticleListState extends State<ArticleList> {
+class _ArticleListBuilderState extends State<ArticleListBuilder> {
   late final ScrollController _scrollController;
 
   @override
   void initState() {
     super.initState();
+    context.read<ArticlesCubit>().loadArticles(widget.source.id);
     _scrollController = ScrollController()
       ..addListener(() {
         if (_scrollController.position.pixels >=
@@ -33,7 +36,6 @@ class _ArticleListState extends State<ArticleList> {
           context.read<ArticlesCubit>().loadArticles(widget.source.id);
         }
       });
-    context.read<ArticlesCubit>().loadArticles(widget.source.id);
   }
 
   @override
@@ -59,7 +61,14 @@ class _ArticleListState extends State<ArticleList> {
           );
         }
         if (state is ArticlesFailure) {
-          return Center(child: Text(state.errorMessage));
+          return Center(
+            child: Text(
+              state.errorMessage,
+              style: context.theme.textTheme.bodySmall?.copyWith(
+                color: AppColors.red,
+              ),
+            ),
+          );
         }
         return const Center(child: CircularProgressIndicator());
       },

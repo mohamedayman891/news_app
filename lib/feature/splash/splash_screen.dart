@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:animate_do/animate_do.dart';
 import 'package:go_router/go_router.dart';
 import 'package:news_app/core/utils/app_assets.dart';
@@ -17,23 +17,21 @@ class SplashScreen extends StatelessWidget {
           children: [
             Expanded(
               child: ZoomIn(
-                duration: Duration(seconds: 2),
-                child: Center(
-                  child: Image.asset(
-                    context.isDark
-                        ? AppAssets.splashDark
-                        : AppAssets.splashLight,
-                  ),
+                duration: Duration(seconds: 1),
+                child: Image.asset(
+                  context.isDark
+                      ? AppAssets.splashDark
+                      : AppAssets.splashLight,
                 ),
               ),
             ),
             FadeInUp(
               onFinish: (direction) {
-                Future.delayed(Duration(seconds: 2), () {
-                  GoRouter.of(context).push(AppRouter.kHomeScreen);
+                Future.delayed(Duration(seconds: 1), () {
+                 if(context.mounted)GoRouter.of(context).push(AppRouter.kHomeScreen);
                 });
               },
-              delay: Duration(seconds: 2),
+              delay: Duration(seconds: 1),
               child: Text("Mohamed Ayman"),
             ),
           ],

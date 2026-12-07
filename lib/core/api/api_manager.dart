@@ -18,7 +18,7 @@ class ApiManager {
           serverResponse.statusCode! < 300) {
         Map<String, dynamic> json = serverResponse.data;
         var sourcesResponse = SourcesResponse.fromJson(json);
-        return sourcesResponse.sources!;
+        return sourcesResponse.sources ?? [];
       }
       throw defaultErrorMessage;
     } catch (e) {
@@ -54,7 +54,7 @@ class ApiManager {
 
   Future<List<ArticleDM>> searchArticles({required String query}) async {
     try {
-      final serverResponse = await dio.get(
+      var serverResponse = await dio.get(
         "/v2/everything",
         queryParameters: {'q': query, 'searchIn': 'title', 'apiKey': apiKey},
       );

@@ -10,11 +10,11 @@ class SourcesLoading extends SourcesState {}
 class SourcesSuccess extends SourcesState {
   final List<Source> sources;
 
-  SourcesSuccess(this.sources);
+  SourcesSuccess({required this.sources});
 }
 
 class SourcesFailure extends SourcesState {
   final String errorMessage;
 
-  SourcesFailure(this.errorMessage);
+  SourcesFailure({required this.errorMessage});
 }

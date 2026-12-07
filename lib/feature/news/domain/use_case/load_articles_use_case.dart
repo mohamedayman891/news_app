@@ -1,10 +1,10 @@
 import 'package:news_app/feature/news/domain/entities/article.dart';
 import 'package:news_app/feature/news/domain/repo/news_repo.dart';
 
-class LoadArticleUseCase {
+class LoadArticlesUseCase {
   final NewsRepo newsRepo;
 
-  LoadArticleUseCase({required this.newsRepo});
+  LoadArticlesUseCase({required this.newsRepo});
   Future<List<Article>> call(String sourceId, int page) {
     return newsRepo.loadArticles(sourceId, page);
   }

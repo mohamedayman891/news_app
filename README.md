@@ -21,7 +21,6 @@ Built with Flutter and the News API.
     <td align="center"><img src="assets/screenshot/news_article_light.png" width="150" alt="Article list, light mode"><br><sub>Article List</sub></td>
     <td align="center"><img src="assets/screenshot/news_details_light.png" width="150" alt="Article details, light mode"><br><sub>Article Details</sub></td>
     <td align="center"><img src="assets/screenshot/news_search_light.png" width="150" alt="Search screen, light mode"><br><sub>Search Screen</sub></td>
-    <td></td>
   </tr>
 </table>
 
@@ -38,7 +37,6 @@ Built with Flutter and the News API.
     <td align="center"><img src="assets/screenshot/news_article_dark.png" width="150" alt="Article list, dark mode"><br><sub>Article List</sub></td>
     <td align="center"><img src="assets/screenshot/news_details_dark.png" width="150" alt="Article details, dark mode"><br><sub>Article Details</sub></td>
     <td align="center"><img src="assets/screenshot/news_search_dark.png" width="150" alt="Search screen, dark mode"><br><sub>Search Screen</sub></td>
-    <td></td>
   </tr>
 </table>
 

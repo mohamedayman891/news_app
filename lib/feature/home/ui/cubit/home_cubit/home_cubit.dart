@@ -11,9 +11,9 @@ class HomeCubit extends Cubit<HomeState> {
     emit(HomeLoading());
     try {
       var response = await loadCategoriesUseCase.call();
-      emit(HomeSuccess(response));
-    } catch (errorMessage) {
-      emit(HomeFailure(errorMessage.toString()));
+      emit(HomeSuccess(categories: response));
+    } catch (e) {
+      emit(HomeFailure(errorMessage: e.toString()));
     }
   }
 }

@@ -10,7 +10,6 @@ import 'package:news_app/feature/news/ui/screens/search_screen.dart';
 import 'package:news_app/feature/splash/splash_screen.dart';
 
 abstract class AppRouter {
-  static final kStartScreen = '/startScreen';
   static final kHomeScreen = '/homeScreen';
   static final kNewsScreen = '/newsScreen';
   static final kSearchScreen = '/searchScreen';

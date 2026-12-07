@@ -1,12 +1,11 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:news_app/feature/news/domain/entities/article.dart';
-import 'package:news_app/feature/news/domain/use_case/load_article_use_case.dart';
+import 'package:news_app/feature/news/domain/use_case/load_articles_use_case.dart';
 import 'package:news_app/feature/news/ui/cubit/articles_cubit/articles_state.dart';
 
 class ArticlesCubit extends Cubit<ArticlesState> {
-  final LoadArticleUseCase loadArticleUseCase;
-  ArticlesCubit({required this.loadArticleUseCase}) : super(ArticlesInitial());
-
+  ArticlesCubit({required this.loadArticlesUseCase}) : super(ArticlesInitial());
+  final LoadArticlesUseCase loadArticlesUseCase;
   final List<Article> articles = [];
   int page = 1;
   bool isLoading = false;
@@ -17,13 +16,13 @@ class ArticlesCubit extends Cubit<ArticlesState> {
     isLoading = true;
     if (page == 1) emit(ArticlesLoading());
     try {
-      var newArticles = await loadArticleUseCase.call(sourceId, page);
+      var newArticles = await loadArticlesUseCase.call(sourceId, page);
       if (newArticles.length < 10) hasMore = false;
       articles.addAll(newArticles);
       page++;
-      emit(ArticlesSuccess(List.of(articles)));
+      emit(ArticlesSuccess(articles: List.of(articles)));
     } catch (e) {
-      emit(ArticlesFailure(e.toString()));
+      emit(ArticlesFailure(errorMessage: e.toString()));
     } finally {
       isLoading = false;
     }

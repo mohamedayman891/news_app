@@ -1,6 +1,7 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:news_app/core/utils/app_assets.dart';
+import 'package:news_app/core/utils/app_colors.dart';
 import 'package:news_app/core/utils/build_context_extensions.dart';
 import 'package:news_app/core/utils/service_locator.dart';
 import 'package:news_app/feature/home/ui/screen/widgets/app_drawer.dart';
@@ -45,11 +46,18 @@ class HomeScreen extends StatelessWidget {
                   builder: (context, state) {
                     if (state is HomeSuccess) {
                       return buildCategoryList(state.categories);
+                    } else if (state is HomeFailure) {
+                      return Center(
+                        child: Text(
+                          state.errorMessage,
+                          style: context.theme.textTheme.bodySmall?.copyWith(
+                            color: AppColors.red,
+                          ),
+                        ),
+                      );
+                    } else {
+                      return const Center(child: CircularProgressIndicator());
                     }
-                    if (state is HomeFailure) {
-                      return Center(child: Text(state.errorMessage));
-                    }
-                    return const Center(child: CircularProgressIndicator());
                   },
                 ),
               ),
@@ -62,12 +70,7 @@ class HomeScreen extends StatelessWidget {
 
   Widget buildCategoryList(List<Category> categories) => ListView.builder(
     itemCount: categories.length,
-    itemBuilder: (context, index) => Padding(
-      padding: const EdgeInsets.only(bottom: 12),
-      child: CategoryItem(
-        category: categories[index],
-        isLeftSidedText: index.isOdd,
-      ),
-    ),
+    itemBuilder: (context, index) =>
+        CategoryItem(category: categories[index], isLeftSidedText: index.isOdd),
   );
 }

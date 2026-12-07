@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 import 'package:news_app/core/utils/app_routes.dart';
 import 'package:news_app/core/utils/build_context_extensions.dart';
@@ -20,6 +20,7 @@ class CategoryItem extends StatelessWidget {
       },
       child: Container(
         height: context.height * .23,
+        margin: const EdgeInsets.only(bottom: 12),
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(24),
           image: DecorationImage(

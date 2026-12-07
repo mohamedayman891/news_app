@@ -7,8 +7,8 @@ class ArticlesMapper {
     source: article.source == null
         ? null
         : Source(
-            id: article.source!.id ?? '',
-            name: article.source!.name ?? '',
+            id: article.source!.id ?? "",
+            name: article.source!.name ?? "",
           ),
     author: article.author ?? "",
     title: article.title ?? "",

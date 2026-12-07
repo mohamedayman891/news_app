@@ -9,26 +9,26 @@ class SearchArticleCubit extends Cubit<SearchArticleState> {
   SearchArticleCubit({required this.searchArticlesUseCase})
     : super(SearchArticleInitial());
 
-  Timer? _debounce;
+  Timer? debounce;
   String _query = '';
-  List<Article> _initialArticles = [];
+  List<Article> initialArticles = [];
 
   void loadInitialArticles(List<Article> articles) {
-    _debounce?.cancel();
+    debounce?.cancel();
     _query = '';
-    _initialArticles = List.of(articles);
-    emit(SearchArticleSuccess(_initialArticles));
+    initialArticles = List.of(articles);
+    emit(SearchArticleSuccess(articles: initialArticles));
   }
 
   void onQueryChanged(String value) {
-    _debounce?.cancel();
+    debounce?.cancel();
     final query = value.trim();
     if (query.isEmpty) {
       clearSearch();
       return;
     }
     _query = query;
-    _debounce = Timer(
+    debounce = Timer(
       const Duration(milliseconds: 500),
       () => searchArticle(query),
     );
@@ -38,24 +38,24 @@ class SearchArticleCubit extends Cubit<SearchArticleState> {
     _query = query;
     emit(SearchArticleLoading());
     try {
-      final articles = await searchArticlesUseCase.call(query);
+      var articles = await searchArticlesUseCase.call(query);
       if (query != _query) return;
-      emit(SearchArticleSuccess(articles));
+      emit(SearchArticleSuccess(articles: articles));
     } catch (e) {
       if (query != _query) return;
-      emit(SearchArticleFailure(e.toString()));
+      emit(SearchArticleFailure(errorMessage: e.toString()));
     }
   }
 
   void clearSearch() {
-    _debounce?.cancel();
+    debounce?.cancel();
     _query = '';
-    emit(SearchArticleSuccess(List.of(_initialArticles)));
+    emit(SearchArticleSuccess(articles: List.of(initialArticles)));
   }
 
   @override
   Future<void> close() {
-    _debounce?.cancel();
+    debounce?.cancel();
     return super.close();
   }
 }

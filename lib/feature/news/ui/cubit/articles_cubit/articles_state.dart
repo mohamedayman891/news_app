@@ -6,14 +6,14 @@ class ArticlesInitial extends ArticlesState {}
 
 class ArticlesLoading extends ArticlesState {}
 
-class ArticlesFailure extends ArticlesState {
-  final String errorMessage;
-
-  ArticlesFailure(this.errorMessage);
-}
-
 class ArticlesSuccess extends ArticlesState {
   final List<Article> articles;
 
-  ArticlesSuccess(this.articles);
+  ArticlesSuccess({required this.articles});
+}
+
+class ArticlesFailure extends ArticlesState {
+  final String errorMessage;
+
+  ArticlesFailure({required this.errorMessage});
 }

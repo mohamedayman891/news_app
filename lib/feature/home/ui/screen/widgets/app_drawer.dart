@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:news_app/core/cubit/theme/app_theme_cubit.dart';
@@ -131,7 +131,6 @@ class AppDrawer extends StatelessWidget {
                           "English",
                           style: context.theme.textTheme.bodyLarge?.copyWith(
                             color: AppColors.white,
-                            fontWeight: FontWeight.w500,
                           ),
                         ),
                         Image.asset(AppAssets.icArrow),

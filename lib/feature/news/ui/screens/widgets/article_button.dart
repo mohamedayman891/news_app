@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:news_app/core/utils/build_context_extensions.dart';
 
 class ArticleButton extends StatelessWidget {

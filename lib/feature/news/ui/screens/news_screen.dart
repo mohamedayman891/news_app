@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:news_app/core/utils/app_assets.dart';
@@ -11,7 +11,7 @@ import 'package:news_app/feature/home/domain/entities/category.dart';
 import 'package:news_app/feature/news/domain/entities/source.dart';
 import 'package:news_app/feature/news/ui/cubit/sources_cubit/sources_cubit.dart';
 import 'package:news_app/feature/news/ui/cubit/articles_cubit/articles_cubit.dart';
-import 'package:news_app/feature/news/ui/screens/widgets/article_list.dart';
+import 'package:news_app/feature/news/ui/screens/widgets/article_list_builder.dart';
 
 class NewsScreen extends StatefulWidget {
   const NewsScreen({super.key, required this.category});
@@ -77,7 +77,7 @@ class _NewsScreenState extends State<NewsScreen> {
         .map(
           (source) => BlocProvider(
             create: (context) => getIt<ArticlesCubit>(),
-            child: ArticleList(
+            child: ArticleListBuilder(
               source: source,
               onSearchArticles: (articles) {
                 currentArticles = articles;

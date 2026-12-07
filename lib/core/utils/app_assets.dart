@@ -4,7 +4,7 @@ abstract final class AppAssets {
   static const String splashDark = "assets/images/splash_dark.png";
   static const String sportLight = "assets/images/sport_light.png";
   static const String generalDark = "assets/images/general_dark.png";
-  static const String generalLight = "assets/images/genral_light.png";
+  static const String generalLight = "assets/images/general_light.png";
   static const String healthLight = "assets/images/health_light.png";
   static const String scienceDark = "assets/images/science_dark.png";
   static const String splashLight = "assets/images/splash_light.png";
